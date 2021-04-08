@@ -55,7 +55,7 @@ namespace URPProfiler.Core
         private void LoadModules()
         {
             // 核心模块注册
-            RegisterModule(new RenderPipelineOverviewModule());
+            RegisterModule(new URPProfiler.Modules.RenderPipelineOverviewModule());
             RegisterModule(new LightShadowDebugModule());
             RegisterModule(new MaterialShaderAnalysisModule());
             RegisterModule(new PostProcessingDebugModule());
