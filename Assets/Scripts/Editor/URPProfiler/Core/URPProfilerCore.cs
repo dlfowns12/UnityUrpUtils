@@ -59,7 +59,7 @@ namespace URPProfiler.Core
             RegisterModule(new URPProfiler.Modules.LightShadowDebugModule());
             RegisterModule(new URPProfiler.Modules.MaterialShaderAnalysisModule());
             RegisterModule(new URPProfiler.Modules.PostProcessingDebugModule());
-            RegisterModule(new RenderTextureViewerModule());
+            RegisterModule(new URPProfiler.Modules.RenderTextureViewerModule());
             RegisterModule(new CameraRenderSettingsModule());
             RegisterModule(new PerformanceAnalysisModule());
             RegisterModule(new SceneAnalysisModule());
