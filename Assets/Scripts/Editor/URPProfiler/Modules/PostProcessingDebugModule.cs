@@ -2,7 +2,6 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.Rendering.PostProcessing;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -22,9 +21,7 @@ namespace URPProfiler.Modules
         private List<Volume> sceneVolumes = new List<Volume>();
         private Volume selectedVolume = null;
         private bool visualizeVolumeWeights = false;
-        
-        private List<PostProcessEffectSettings> availableEffects = new List<PostProcessEffectSettings>();
-        private PostProcessEffectSettings selectedEffect = null;
+       
         
         private bool abTestMode = false;
         private bool abTestState = false;
@@ -42,8 +39,6 @@ namespace URPProfiler.Modules
                 sceneVolumes.Clear();
                 sceneVolumes.AddRange(UnityEngine.Object.FindObjectsOfType<Volume>());
                 
-                // 收集可用的后期效果
-                availableEffects.Clear();
                 // 这里可以通过反射或其他方式收集所有可用的后期效果
             }
         }

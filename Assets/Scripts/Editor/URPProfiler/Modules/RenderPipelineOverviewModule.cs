@@ -34,10 +34,6 @@ namespace URPProfiler.Modules
         {
             if (Application.isPlaying)
             {
-                // 实时统计数据
-                drawCalls = UnityEngine.Rendering.GraphicsSettings.renderPipelineAsset != null ? UnityEngine.Rendering.RenderPipelineManager.currentPipeline?.GetDrawCallCount() ?? 0 : 0;
-                tris = UnityEngine.Rendering.GraphicsSettings.renderPipelineAsset != null ? UnityEngine.Rendering.RenderPipelineManager.currentPipeline?.GetTriangleCount() ?? 0 : 0;
-                verts = UnityEngine.Rendering.GraphicsSettings.renderPipelineAsset != null ? UnityEngine.Rendering.RenderPipelineManager.currentPipeline?.GetVertexCount() ?? 0 : 0;
                 
                 // 光源统计
                 lightCount = UnityEngine.Object.FindObjectsOfType<Light>().Length;
@@ -97,14 +93,13 @@ namespace URPProfiler.Modules
                     
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("基础设置", EditorStyles.boldLabel);
-                    EditorGUILayout.LabelField("渲染API: " + urpAsset.renderingMode);
-                    EditorGUILayout.LabelField("SRP批处理: " + urpAsset.srpBatcherEnabled);
-                    EditorGUILayout.LabelField("动态批处理: " + urpAsset.dynamicBatchingEnabled);
-                    EditorGUILayout.LabelField("GPU实例化: " + urpAsset.gpuInstancingEnabled);
+                    EditorGUILayout.LabelField("渲染API: " + urpAsset.mainLightRenderingMode);
+                    EditorGUILayout.LabelField("SRP批处理: " + urpAsset.supportsDynamicBatching);
+                    EditorGUILayout.LabelField("动态批处理: " + urpAsset.supportsDynamicBatching);
                     
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("质量设置", EditorStyles.boldLabel);
-                    EditorGUILayout.LabelField("最大光源数量: " + urpAsset.maxVisibleAdditionalLights);
+                    EditorGUILayout.LabelField("最大光源数量: " + urpAsset.maxAdditionalLightsCount);
                     EditorGUILayout.LabelField("阴影级联数量: " + urpAsset.shadowCascadeCount);
                     EditorGUILayout.LabelField("阴影距离: " + urpAsset.shadowDistance);
                     
@@ -124,30 +119,6 @@ namespace URPProfiler.Modules
             {
                 EditorGUI.indentLevel++;
                 
-                UniversalRenderPipelineAsset urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
-                if (urpAsset != null && urpAsset.rendererDataList != null)
-                {
-                    foreach (var rendererData in urpAsset.rendererDataList)
-                    {
-                        if (rendererData != null)
-                        {
-                            EditorGUILayout.BeginVertical(GUI.skin.box);
-                            
-                            EditorGUILayout.ObjectField("Renderer Asset", rendererData, typeof(UniversalRendererData), false);
-                            
-                            UniversalRendererData universalRendererData = rendererData as UniversalRendererData;
-                            if (universalRendererData != null)
-                            {
-                                EditorGUILayout.LabelField("渲染路径: " + universalRendererData.renderingPath);
-                                EditorGUILayout.LabelField("抗锯齿: " + universalRendererData.antialiasing);
-                                EditorGUILayout.LabelField("后处理: " + universalRendererData.postProcessingEnabled);
-                                EditorGUILayout.LabelField("反射探针: " + universalRendererData.reflectionProbeUsage);
-                            }
-                            
-                            EditorGUILayout.EndVertical();
-                        }
-                    }
-                }
                 
                 EditorGUI.indentLevel--;
             }
@@ -159,28 +130,7 @@ namespace URPProfiler.Modules
                 EditorGUI.indentLevel++;
                 
                 UniversalRenderPipelineAsset urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
-                if (urpAsset != null && urpAsset.rendererDataList != null)
-                {
-                    foreach (var rendererData in urpAsset.rendererDataList)
-                    {
-                        UniversalRendererData universalRendererData = rendererData as UniversalRendererData;
-                        if (universalRendererData != null && universalRendererData.rendererFeatures != null)
-                        {
-                            EditorGUILayout.LabelField(universalRendererData.name + " 的渲染特征:");
-                            
-                            foreach (var feature in universalRendererData.rendererFeatures)
-                            {
-                                if (feature != null)
-                                {
-                                    EditorGUILayout.BeginHorizontal();
-                                    EditorGUILayout.LabelField(feature.name);
-                                    EditorGUILayout.Toggle(feature.isActive, GUILayout.Width(50));
-                                    EditorGUILayout.EndHorizontal();
-                                }
-                            }
-                        }
-                    }
-                }
+
                 
                 EditorGUI.indentLevel--;
             }

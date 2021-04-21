@@ -257,7 +257,7 @@ namespace URPProfiler.Modules
             
             // 绘制相机视锥体
             Matrix4x4 matrix = camera.transform.localToWorldMatrix;
-            FrustumPlanes planes = GeometryUtility.CalculateFrustumPlanes(camera);
+            Plane[] planes = GeometryUtility.CalculateFrustumPlanes(camera);
             
             // 简化绘制，实际应该绘制完整的视锥体
             Vector3[] corners = GetFrustumCorners(camera);

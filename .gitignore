@@ -54,6 +54,7 @@ Packages/*
 *.blend filter=lfs diff=lfs merge=lfs -text
 
 # IDE
+.vs/
 .vscode/
 .idea/
 *.sublime-project

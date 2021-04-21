@@ -48,9 +48,9 @@ namespace URPProfiler.Modules
                 {
                     shadowDistance = urpAsset.shadowDistance;
                     shadowCascadeCount = urpAsset.shadowCascadeCount;
-                    shadowCascadeSplit0 = urpAsset.shadowCascadeSplit[0];
-                    shadowCascadeSplit1 = urpAsset.shadowCascadeSplit[1];
-                    shadowCascadeSplit2 = urpAsset.shadowCascadeSplit[2];
+                    shadowCascadeSplit0 = urpAsset.cascade4Split[0];
+                    shadowCascadeSplit1 = urpAsset.cascade4Split[1];
+                    shadowCascadeSplit2 = urpAsset.cascade4Split[2];
                 }
             }
         }
@@ -182,7 +182,6 @@ namespace URPProfiler.Modules
                     {
                         urpAsset.shadowDistance = shadowDistance;
                         urpAsset.shadowCascadeCount = shadowCascadeCount;
-                        urpAsset.shadowCascadeSplit = new Vector3(shadowCascadeSplit0, shadowCascadeSplit1, shadowCascadeSplit2);
                         EditorUtility.SetDirty(urpAsset);
                     }
                 }

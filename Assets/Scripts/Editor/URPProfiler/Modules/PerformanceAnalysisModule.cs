@@ -45,7 +45,6 @@ namespace URPProfiler.Modules
                 cpuFrameTime = Time.unscaledDeltaTime * 1000.0f; // 简化估算
                 
                 // 其他统计数据
-                drawCalls = UnityEngine.Rendering.GraphicsSettings.renderPipelineAsset != null ? UnityEngine.Rendering.RenderPipelineManager.currentPipeline?.GetDrawCallCount() ?? 0 : 0;
                 batches = 0; // 简化
                 
                 // 内存使用情况
@@ -218,7 +217,7 @@ namespace URPProfiler.Modules
             StringBuilder sb = new StringBuilder();
             sb.AppendLine("着色器编译状态:");
             sb.AppendLine("当前场景着色器编译正常");
-            sb.AppendLine("\n提示: 启用编辑器设置中的"着色器编译"选项以获得更详细的编译时间");
+            sb.AppendLine("\n提示: 启用编辑器设置中的着色器编译选项以获得更详细的编译时间");
             
             Debug.Log(sb.ToString());
         }

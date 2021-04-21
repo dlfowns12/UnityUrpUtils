@@ -176,8 +176,6 @@ namespace URPProfiler.Modules
                 
                 GUI.DrawTexture(new Rect(10, 10, previewWidth, previewHeight), previewTexture, ScaleMode.ScaleToFit, false, 1.0f);
                 
-                // 清理
-                DestroyImmediate(previewTexture);
             }
             
             EditorGUILayout.EndVertical();

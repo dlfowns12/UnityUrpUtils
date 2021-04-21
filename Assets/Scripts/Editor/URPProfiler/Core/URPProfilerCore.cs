@@ -84,7 +84,7 @@ namespace URPProfiler.Core
                     return (T)module;
                 }
             }
-            return null;
+            return default;
         }
         
         public IProfilerModule GetModule(string moduleName)

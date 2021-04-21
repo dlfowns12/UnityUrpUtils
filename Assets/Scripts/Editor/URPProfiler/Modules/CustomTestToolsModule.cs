@@ -268,10 +268,9 @@ namespace URPProfiler.Modules
             if (urpAsset != null)
             {
                 sb.AppendLine($"URP Asset: {urpAsset.name}");
-                sb.AppendLine($"SRP批处理: {urpAsset.srpBatcherEnabled}");
-                sb.AppendLine($"动态批处理: {urpAsset.dynamicBatchingEnabled}");
-                sb.AppendLine($"GPU实例化: {urpAsset.gpuInstancingEnabled}");
-                sb.AppendLine($"最大光源数量: {urpAsset.maxVisibleAdditionalLights}");
+                sb.AppendLine($"SRP批处理: {urpAsset.useSRPBatcher}");
+                sb.AppendLine($"动态批处理: {urpAsset.supportsDynamicBatching}");
+                sb.AppendLine($"最大光源数量: {urpAsset.maxAdditionalLightsCount}");
                 sb.AppendLine($"阴影距离: {urpAsset.shadowDistance}");
                 sb.AppendLine($"阴影级联数量: {urpAsset.shadowCascadeCount}");
             }
